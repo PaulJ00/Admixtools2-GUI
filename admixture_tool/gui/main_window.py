@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 
 from admixture_tool.importers import parse_23andme_txt, parse_vcf
 from admixture_tool.gui.logging_setup import LOG_FILE, gui_logger
+from admixture_tool.gui.mock_qpadm import SUBPROCESS_FLAG as MOCK_QPADM_SUBPROCESS_FLAG
 from admixture_tool.gui.population_configurations import (
     DEFAULT_POPULATION_CONFIG_PATH,
     PopulationConfiguration,
@@ -465,7 +466,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ADMIXTOOLS2_WRAPPER_SCRIPT = (
     PROJECT_ROOT / "admixture_tool" / "r_scripts" / "run_admixtools2_qpadm.R"
 )
-MOCK_QPADM_COMMAND = f'"{sys.executable}" -m admixture_tool.gui.mock_qpadm'
+MOCK_QPADM_MODULE = "admixture_tool.gui.mock_qpadm"
+
+
+def _build_mock_qpadm_command() -> str:
+    if getattr(sys, "frozen", False):
+        return f'"{sys.executable}" {MOCK_QPADM_SUBPROCESS_FLAG}'
+    return f'"{sys.executable}" -m {MOCK_QPADM_MODULE}'
+
+
+MOCK_QPADM_COMMAND = _build_mock_qpadm_command()
 
 PIE_COLORS = (
     QColor("#4e79a7"),
@@ -1540,16 +1550,16 @@ def _load_target_sample(path_text: str, sample_id: str, expected_build: str):
 
 def _parse_command(command_text: str) -> list[str]:
     if not command_text.strip():
-        return [sys.executable, "-m", "admixture_tool.gui.mock_qpadm"]
+        command_text = _build_mock_qpadm_command()
     return [part.strip('"') for part in shlex.split(command_text, posix=False)]
 
 
 def _is_mock_runner_command(command_text: str) -> bool:
-    return "admixture_tool.gui.mock_qpadm" in command_text
+    return MOCK_QPADM_MODULE in command_text or MOCK_QPADM_SUBPROCESS_FLAG in command_text
 
 
 def _default_qpadm_command() -> str:
-    return _default_admixtools2_command() or MOCK_QPADM_COMMAND
+    return _default_admixtools2_command() or _build_mock_qpadm_command()
 
 
 def _default_admixtools2_command() -> str:

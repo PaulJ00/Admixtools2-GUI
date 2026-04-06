@@ -14,6 +14,7 @@ from admixture_tool.gui.main_window import (
     GERMAN_ANCIENT_OUTGROUP_PRESET,
     GERMAN_ANCIENT_SOURCE_PRESET,
     MOCK_QPADM_COMMAND,
+    MOCK_QPADM_SUBPROCESS_FLAG,
     MODERN_WEST_GERMAN_HO_OUTGROUP_PRESET,
     MODERN_WEST_GERMAN_HO_SOURCE_GROUPS,
     MODERN_WEST_GERMAN_HO_SOURCE_PRESET,
@@ -35,6 +36,7 @@ from admixture_tool.gui.main_window import (
     PIE_COLORS,
     AdmixturePieChart,
     AdmixtureMainWindow,
+    _build_mock_qpadm_command,
     _build_source_models,
     _format_results_export_tsv,
     _format_top_models_display,
@@ -466,6 +468,18 @@ def test_main_window_can_switch_to_mock_runner_mode() -> None:
 
     window.close()
     app.processEvents()
+
+
+def test_build_mock_qpadm_command_uses_exe_flag_when_frozen(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(main_window.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(main_window.sys, "executable", "C:/temp/Admixtools2-GUI.exe")
+
+    command = _build_mock_qpadm_command()
+
+    assert command == '"C:/temp/Admixtools2-GUI.exe" --mock-qpadm-subprocess'
+    assert MOCK_QPADM_SUBPROCESS_FLAG in command
 
 
 def test_main_window_builds_qpadm_command_from_runner_paths(tmp_path: Path) -> None:

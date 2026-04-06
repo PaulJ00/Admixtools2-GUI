@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+SUBPROCESS_FLAG = "--mock-qpadm-subprocess"
+
 
 def main() -> int:
     request = json.loads(Path("qpadm_request.json").read_text(encoding="utf-8"))

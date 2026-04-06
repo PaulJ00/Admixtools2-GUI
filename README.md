@@ -50,6 +50,12 @@ python -m pip install pytest
 python -m pytest
 ```
 
+## GitHub Release Build
+
+Publishing a GitHub release triggers `.github/workflows/release-windows-exe.yml`.
+The workflow builds a Windows bundle with PyInstaller and attaches
+`Admixtools2-GUI-windows-x64.zip` to the release so the packaged `.exe` can be downloaded.
+
 ## Basic Workflow
 
 1. Load a target genotype file (`.txt` or `.vcf`)
