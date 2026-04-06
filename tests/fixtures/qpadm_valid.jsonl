@@ -1,0 +1,3 @@
+progress: loading f2
+progress: fitting qpAdm model
+{"target":"TARGET","sources":["Yamnaya","WHG"],"outgroups":["Mbuti"],"p_value":0.42,"rank":1,"snp_count":1234,"weights":{"Yamnaya":0.7,"WHG":0.3},"stderr":{"Yamnaya":0.04,"WHG":0.03}}

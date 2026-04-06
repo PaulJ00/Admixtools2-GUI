@@ -1,0 +1,39 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and local tooling state
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Local environment files / secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime logs and local analysis outputs
+logs/
+*.log
+qpadm_results.tsv
+results/
+outputs/
+
+# Local-only genotype/reference data directories
+data/
+local_data/
+private_data/

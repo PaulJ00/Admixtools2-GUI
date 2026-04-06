@@ -1,0 +1,2 @@
+# genome_build=GRCh38
+rs1001	1	1001	AG
